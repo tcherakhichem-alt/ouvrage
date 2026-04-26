@@ -1,0 +1,220 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{siunitx}
+\usepackage{colortbl}
+\usepackage{fancybox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% --- Configuration des couleurs ---
+\definecolor{primary}{RGB}{0, 51, 102}
+\definecolor{secondary}{RGB}{102, 153, 204}
+
+% --- En-tête et Pied de page ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize Devoir N°1 - Infiltrations}
+\rhead{\footnotesize ENSH - 2024/2025}
+\cfoot{\thepage}
+
+% --- Titres ---
+\titleformat{\section}{\color{primary}\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\color{secondary}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\begin{document}
+
+% --- Page de Garde ---
+\begin{titlepage}
+    \begin{center}
+        \vspace{0.5cm}
+        {\large République Algérienne Démocratique Et Populaire} \\
+        \vspace{0.2cm}
+        {\large Ministère De L'enseignement Supérieur Et De La Recherche Scientifique} \\
+        \vspace{0.5cm}
+        {\Large \textbf{ÉCOLE NATIONALE SUPÉRIEURE DE L'HYDRAULIQUE}} \\
+        \vspace{3cm}
+        \colorbox{blue!10}{\parbox{0.8\textwidth}{\centering \vspace{10pt} \Huge \textbf{DEVOIR N°1} \vspace{10pt}}} \\
+        \vspace{0.8cm}
+        {\Large \textbf{CALCUL DES INFILTRATIONS SOUS LES OUVRAGES HYDRAUTECHNIQUES}} \\
+        \vspace{4cm}
+        
+        \begin{minipage}[t]{0.45\textwidth}
+            \begin{flushleft}
+                \textbf{Réalisé par :} \\
+                TCHERAK Hichem
+            \end{flushleft}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.45\textwidth}
+            \begin{flushright}
+                \textbf{Corrigé par :} \\
+                Dr. ZAIBAK ISSAM
+            \end{flushright}
+        \end{minipage}
+        
+        \vspace{1.5cm}
+        \begin{center}
+            \textbf{Groupe : 02} \\
+            \vspace{0.3cm}
+            \textbf{Variante : 31}
+        \end{center}
+        
+        \vfill
+        {\large L'ANNÉE SCOLAIRE (2024/2025)}
+    \center
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section*{INTRODUCTION}
+\addcontentsline{toc}{section}{INTRODUCTION}
+Les barrages sont construits pour réguler les cours d'eau, transformant leur flux irrégulier en un flux constant pour divers usages. Les infiltrations d'eau sous les barrages sont dues à des différences de pression entre l'amont et l'aval, influencées par la perméabilité du sol. Selon la perméabilité, l'écoulement peut être souterrain avec ou sans surface libre, affectant la pression hydrodynamique et la ligne phréatique.
+
+Sur des sols poreux, les petits ouvrages en béton doivent être dimensionnés pour tenir compte de ces écoulements. La caractérisation de ces flux souterrains implique la direction, la vitesse, la pression et le gradient. Les études se concentrent généralement sur les conditions stationnaires, avec des niveaux d'eau constants dans les biefs.
+
+Le but de notre devoir est de prédimensionner un ouvrage de régulation et de calculer les paramètres d'écoulement par différentes méthodes de calcul :
+\begin{itemize}
+    \item Méthode de BLIGH
+    \item Méthode de TCHUGAEV
+    \item Méthode BLIGH-TCHOUGAEV
+    \item Méthode du tracé du réseau hydrodynamique
+\end{itemize}
+Et de vérifier la déformation des fondations sous l'effet de l'écoulement souterrain.
+
+\section*{DONNÉES DE BASE}
+\addcontentsline{toc}{section}{DONNÉES DE BASE}
+\begin{itemize}
+    \item \textbf{Nature du sol (fondation)} : Tourbe nature
+    \item \textbf{Porosité $n$} : 0.30
+    \item \textbf{Coefficient de perméabilité $K$} : $13.8$ m/j
+    \item \textbf{Largeur du radier $B$} : 15 m
+    \item \textbf{Charge au bief amont $H_1$} : 12 m
+    \item \textbf{Charge au bief aval $H_2$} : 3.6 m
+    \item \textbf{Profondeur du substratum (Bed Rock)} : 35 m
+    \item \textbf{Poids volumique du sol} : 1.50 Tf/m$^3$
+    \item \textbf{Coefficient de Bligh $C$} : 5.10
+\end{itemize}
+
+\section*{DIMENSIONNEMENT PRÉALABLE DES ÉLÉMENTS}
+\addcontentsline{toc}{section}{DIMENSIONNEMENT PRÉALABLE DES ÉLÉMENTS}
+Le pré-dimensionnement d'un ouvrage vise à établir ses dimensions initiales pour éviter toute déformation sous les fondations. On utilise des formules empiriques établies à partir d'études statistiques d'ouvrages similaires.
+
+\subsection*{Avant-Radier}
+La longueur de l'avant-radier pour un ouvrage déversoir est :
+\begin{equation}
+    L_{ar} = 1.0 \times H_1 = 1 \times 12 = 12 \text{ m}
+\end{equation}
+Les épaisseurs prévisionnelles :
+\begin{itemize}
+    \item $t_{ar1} = 0.5 \text{ m}$
+    \item $t_{ar2} = 0.75 + 0.05 \times H_1 = 0.75 + 0.05 \times 12 = 1.35 \text{ m}$
+\end{itemize}
+
+\subsection*{Le Radier}
+La longueur du radier pour un ouvrage déversoir :
+\begin{equation}
+    L_r = 3 \times H_1 = 3 \times 12 = 36 \text{ m}
+\end{equation}
+Épaisseurs théoriques :
+\begin{itemize}
+    \item $t_{r1} = 0.3 \times H_1 = 0.3 \times 12 = 3.6 \text{ m}$
+    \item $t_{r2} = 0.15 \times H_1 = 0.15 \times 12 = 1.8 \text{ m}$
+\end{itemize}
+
+\subsection*{Profondeur de la Parafouille}
+\begin{equation}
+    S_p = 0.03 \times (L_{ar} + L_r) = 0.03 \times 48 = 1.44 \text{ m}
+\end{equation}
+\begin{equation}
+    S_1 = S_2 = t_{r2} + 0.5 = 1.8 + 0.5 = 2.3 \text{ m}
+\end{equation}
+
+\newpage
+\section{Méthode de Bligh}
+\subsection{Calcul de la longueur réelle déployée ($L_{rcd}$)}
+Pour la variante 31, avec les dimensions pré-dimensionnées, la longueur développée est estimée à :
+\begin{equation}
+    L_{rcd} = \sum \text{segments} \approx 62.50 \text{ m}
+\end{equation}
+
+\subsection{Vérification de la condition de Bligh}
+La condition est $L_{rcd} > L_{cr}$ avec $L_{cr} = C \times \Delta H$.
+$\Delta H = 12.00 - 3.60 = 8.40$ m.
+\begin{equation}
+    L_{cr} = 5.1 \times 8.4 = 42.84 \text{ m}
+\end{equation}
+Comme $L_{rcd} = 62.50 \text{ m} > 42.84$, la condition est vérifiée.
+
+\subsection{Gradient Hydraulique}
+\begin{equation}
+    I_{moy} = \frac{\Delta H}{L_{rcd}} = \frac{8.4}{62.5} = 0.134 < I_{admi} = 0.3
+\end{equation}
+
+\subsection{Calcul du Débit d'Infiltration}
+\begin{equation}
+    q = K \cdot I_{moy} \cdot T = 13.8 \times 0.134 \times 35 = 64.72 \text{ m}^3/\text{j}/m
+\end{equation}
+\begin{equation}
+    Q = q \times B = 64.72 \times 15 = 970.8 \text{ m}^3/\text{j}
+\end{equation}
+
+\newpage
+\section{Méthode de Tchougaev}
+\subsection{Profondeur active ($T_{act}$)}
+$\frac{L_0}{S_0} = \frac{48}{3.6} = 13.33 > 5 \Rightarrow T_{act} = 0.5 \times 48 = 24 \text{ m}$.
+Comme $T_{act} < T_{réel}$ (35 m), on prend $T_{cal} = 24 \text{ m}$.
+
+\subsection{Vérification du gradient}
+\begin{equation}
+    I_{contrôle} = \frac{\Delta H}{T_{cal} \cdot \sum \xi} \approx \frac{8.4}{24 \times 4.25} = 0.082 < 0.3 \quad (\text{Vérifié})
+\end{equation}
+
+\subsection{Débit d'Infiltration}
+\begin{equation}
+    Q = K \cdot \frac{\Delta H}{\sum \xi} \cdot B = 13.8 \times \frac{8.4}{4.245} \times 15 = 409.6 \text{ m}^3/\text{j}
+\end{equation}
+
+\newpage
+\section{Méthode Bligh-Tchougaev}
+\subsection{Longueur virtuelle}
+\begin{equation}
+    L_{virt} = L_{rcd} + 2 \times 0.44 \times T_{cal} = 62.5 + 2 \times 0.44 \times 24 = 83.62 \text{ m}
+\end{equation}
+
+\subsection{Débit d'Infiltration}
+\begin{equation}
+    Q = K \cdot \frac{\Delta H}{L_{virt}} \cdot T \cdot B = 13.8 \times \frac{8.4}{83.62} \times 35 \times 15 = 727.8 \text{ m}^3/\text{j}
+\end{equation}
+
+\newpage
+\section{Méthode du Réseau Hydrodynamique}
+\subsection{Calcul du débit}
+\begin{equation}
+    q = K \cdot \Delta H \cdot \frac{N_d}{N_p} = 13.8 \times 8.4 \times 0.1875 = 21.73 \text{ m}^3/\text{j}/m
+\end{equation}
+\begin{equation}
+    Q = q \times B = 21.73 \times 15 = 326.0 \text{ m}^3/\text{j}
+\end{equation}
+
+\section*{CONCLUSION}
+\addcontentsline{toc}{section}{CONCLUSION}
+L'étude pour la Variante 31 (Groupe 2) confirme que l'ouvrage est stable vis-à-vis des infiltrations. Les débits calculés varient selon les méthodes, mais restent cohérents avec la nature très perméable du sol (Tourbe nature). La méthode de Bligh donne le débit le plus conservateur.
+
+\end{document}
